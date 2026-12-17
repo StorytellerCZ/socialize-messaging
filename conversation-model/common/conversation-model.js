@@ -94,13 +94,7 @@ export default ({ Meteor, BaseModel, User, ServerTime, ConversationsCollection,
         * @param {String}   body     The body of the message
         */
         sendMessage(body) {
-            if (Meteor.isServer) {
-                // Returned so callers can await the insert; the message hook
-                // (Novu) reads the participants, which must already exist.
-                return new Message({ body, conversationId: this._id, inFlight: true }).saveAsync();
-            } else {
-                new Message({ body, conversationId: this._id, inFlight: true }).save();
-            }
+            return new Message({ body, conversationId: this._id, inFlight: true }).save();
         }
 
         /**
@@ -119,15 +113,10 @@ export default ({ Meteor, BaseModel, User, ServerTime, ConversationsCollection,
         * @param {User} participant A instance of User to add as a participant in the conversation
         */
         addParticipant(participant) {
-            if (participant instanceof User) {
-                if (Meteor.isServer) {
-                    return new Participant({ userId: participant._id, conversationId: this._id }).saveAsync();
-                } else {
-                    new Participant({ userId: participant._id, conversationId: this._id }).save();
-                }
-            } else {
+            if (!(participant instanceof User)) {
                 throw new Meteor.Error('User Required', 'Each participant must be an instance of User Class');
             }
+            return new Participant({ userId: participant._id, conversationId: this._id }).save();
         }
 
         /**
