@@ -14,7 +14,7 @@ Package.onUse(function _(api) {
     'aldeed:simple-schema@2.0.0 || 3.0.0',
     'socialize:user-presence@2.0.0',
     'socialize:linkable-model@2.0.0',
-    'reywood:publish-composite@1.8.9'
+    'reywood:publish-composite@1.8.9 || 2.0.0'
   ])
 
   api.mainModule('server.js', 'server')
